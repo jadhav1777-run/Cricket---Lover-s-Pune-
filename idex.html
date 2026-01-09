@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cricket Bat ki Control</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f2f2f2}
+.box{max-width:500px;margin:20px auto;background:#fff;
+padding:20px;border-radius:10px;box-shadow:0 0 10px #aaa}
+input,button{width:100%;padding:10px;margin-top:10px}
+button{background:green;color:white;border:none}
+table{width:100%;margin-top:15px;border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}
+.summary{font-weight:bold;margin-top:10px}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>Cricket Bat ki Control</h2>
+
+<input id="name" placeholder="Enter Name">
+<input id="amount" type="number" placeholder="Enter Amount">
+<button onclick="add()">Submit</button>
+
+<div class="summary">Total Persons: <span id="c">0</span></div>
+<div class="summary">Total Amount: ₹ <span id="t">0</span></div>
+
+<table>
+<tr><th>No</th><th>Name</th><th>Amount</th></tr>
+<tbody id="list"></tbody>
+</table>
+</div>
+
+<script>
+let data=JSON.parse(localStorage.getItem("data"))||[];
+
+function render(){
+let list=document.getElementById("list");
+list.innerHTML="";
+let total=0;
+data.forEach((d,i)=>{
+total+=d.amount;
+list.innerHTML+=`<tr><td>${i+1}</td><td>${d.name}</td><td>${d.amount}</td></tr>`;
+});
+document.getElementById("c").innerText=data.length;
+document.getElementById("t").innerText=total;
+localStorage.setItem("data",JSON.stringify(data));
+}
+
+function add(){
+let n=name.value;
+let a=amount.value;
+if(!n||!a){alert("Fill all");return;}
+data.push({name:n,amount:+a});
+name.value="";amount.value="";
+render();
+}
+render();
+</script>
+</body>
+</html>
